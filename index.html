@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BachaSurf | Bachata & Surfing Camp – Gran Canaria</title>
+    
+    <!-- Google Fonts: Montserrat & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ocean: '#0B3C5D',
+                        coral: '#FF6B4A',
+                        'coral-hover': '#E85A3A',
+                        sand: '#FAF6F0',
+                        turquoise: '#1CA3EC',
+                        graphite: '#1F2937',
+                    },
+                    fontFamily: {
+                        heading: ['Montserrat', 'sans-serif'],
+                        body: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles for Smooth Animations & Accents -->
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FAF6F0;
+            color: #1F2937;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .hero-overlay {
+            background: linear-gradient(135deg, rgba(11, 60, 93, 0.88) 0%, rgba(11, 60, 93, 0.65) 55%, rgba(255, 107, 74, 0.45) 100%);
+        }
+        .faq-content {
+            transition: max-height 0.35s ease-out, opacity 0.35s ease-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .faq-item.active .faq-content {
+            max-height: 300px;
+            opacity: 1;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-coral selection:text-white">
+
+    <!-- 1. HEADER / NAWIGACJA -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/90 backdrop-blur-md shadow-sm border-b border-ocean/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo BachaSurf -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ocean to-turquoise flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M2 12c2.5-3 5.5-3 8 0s5.5 3 8 0 4-3 4-3"/>
+                            <path d="M2 17c2.5-3 5.5-3 8 0s5.5 3 8 0 4-3 4-3"/>
+                        </svg>
+                    </div>
+                    <span class="font-heading font-extrabold text-2xl tracking-tight text-ocean">
+                        Bacha<span class="text-coral">Surf</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 font-medium text-graphite/80">
+                    <a href="#o-idei" class="hover:text-ocean transition-colors">O idei</a>
+                    <a href="#jak-to-dziala" class="hover:text-ocean transition-colors">Jak to działa</a>
+                    <a href="#program" class="hover:text-ocean transition-colors">Program dnia</a>
+                    <a href="#faq" class="hover:text-ocean transition-colors">FAQ</a>
+                </nav>
+
+                <!-- CTA Button -->
+                <div class="hidden md:block">
+                    <a href="#zapisy" class="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-coral hover:bg-coral-hover text-white font-heading font-bold text-sm shadow-lg shadow-coral/30 hover:shadow-coral/40 transition-all transform hover:-translate-y-0.5">
+                        Zapisy
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Otwórz menu" class="md:hidden p-2 rounded-xl text-ocean hover:bg-ocean/5 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-ocean/10 shadow-xl px-4 pt-3 pb-6 space-y-3">
+            <a href="#o-idei" class="block py-2.5 px-3 rounded-lg font-medium text-graphite hover:bg-sand hover:text-ocean">O idei</a>
+            <a href="#jak-to-dziala" class="block py-2.5 px-3 rounded-lg font-medium text-graphite hover:bg-sand hover:text-ocean">Jak to działa</a>
+            <a href="#program" class="block py-2.5 px-3 rounded-lg font-medium text-graphite hover:bg-sand hover:text-ocean">Program dnia</a>
+            <a href="#faq" class="block py-2.5 px-3 rounded-lg font-medium text-graphite hover:bg-sand hover:text-ocean">FAQ</a>
+            <a href="#zapisy" class="block text-center mt-2 py-3 px-4 rounded-full bg-coral text-white font-heading font-bold shadow-md">Dołącz do listy oczekujących</a>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION -->
+    <section class="relative min-h-[92vh] pt-28 pb-20 flex items-center overflow-hidden bg-ocean">
+        <!-- Background Image with Fallback -->
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80" 
+             alt="Złoty zachód słońca nad oceanem na Gran Canarii"
+             onerror="this.style.display='none'"
+             class="absolute inset-0 w-full h-full object-cover object-center scale-105 opacity-75">
+        <div class="hero-overlay absolute inset-0"></div>
+
+        <!-- Decorative Wave Bottom Divider -->
+        <div class="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none pointer-events-none">
+            <svg class="relative block w-full h-12 sm:h-16 md:h-20" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,114.22,192.6,100.52,237.45,90.57,279.13,70.91,321.39,56.44Z" fill="#FAF6F0"></path>
+            </svg>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="max-w-3xl">
+                <!-- Badges -->
+                <div class="flex flex-wrap gap-2.5 mb-6">
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md text-white text-xs sm:text-sm font-semibold border border-white/20">
+                        <span class="w-2 h-2 rounded-full bg-coral animate-pulse"></span>
+                        Las Palmas, Gran Canaria
+                    </span>
+                    <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-turquoise/25 backdrop-blur-md text-white text-xs sm:text-sm font-semibold border border-turquoise/40">
+                        Poziom OPEN
+                    </span>
+                    <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md text-white text-xs sm:text-sm font-semibold border border-white/20">
+                        7 dni na słońcu
+                    </span>
+                </div>
+
+                <!-- Main Headline -->
+                <h1 class="font-heading font-black text-4xl sm:text-5xl md:text-6xl text-white leading-[1.12] tracking-tight mb-6 drop-shadow-sm">
+                    Łap fale w dzień.<br>
+                    <span class="text-coral">Poczuj rytm</span> w nocy.
+                </h1>
+
+                <!-- Subtitle -->
+                <p class="text-lg sm:text-xl text-white/90 leading-relaxed mb-9 max-w-2xl font-normal">
+                    Pierwszy taki wyjazd dla polskiej społeczności tanecznej! Połącz codzienne warsztaty <strong>bachaty (poziom OPEN)</strong> z nauką <strong>surfingu na plaży Las Canteras</strong> na słonecznej Gran Canarii.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#zapisy" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-coral hover:bg-coral-hover text-white font-heading font-bold text-base shadow-xl shadow-coral/35 transition-all transform hover:-translate-y-0.5 text-center">
+                        Dołącz do listy oczekujących
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                        </svg>
+                    </a>
+                    <a href="#jak-to-dziala" class="inline-flex items-center justify-center px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/30 font-heading font-bold text-base transition-all text-center">
+                        Jak to działa?
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. O IDEI ("Dlaczego BachaSurf?") -->
+    <section id="o-idei" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <span class="text-coral font-heading font-bold text-sm uppercase tracking-widest">O idei</span>
+            <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-ocean mt-2 mb-4">
+                Dlaczego BachaSurf?
+            </h2>
+            <p class="text-graphite/75 text-base sm:text-lg">
+                Połączyliśmy dwie pasje, które naturalnie idą w parze: flow na desce i płynność ruchu na parkiecie. Bez pośpiechu, za to z maksymalną dawką endorfin.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Karta 1: Bachata OPEN -->
+            <div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-ocean/5 group">
+                <div class="w-14 h-14 rounded-2xl bg-coral/10 text-coral flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
+                    </svg>
+                </div>
+                <h3 class="font-heading font-bold text-xl text-ocean mb-3">Bachata poziom OPEN</h3>
+                <p class="text-graphite/75 leading-relaxed">
+                    Codzienne warsztaty skoncentrowane na musicality, bodymovement i przyjemnym prowadzeniu. Niezależnie od tego, czy tańczysz pół roku czy 5 lat – wyniesiesz mnóstwo inspiracji i przetańczysz każdą noc na lokalnych socialach.
+                </p>
+            </div>
+
+            <!-- Karta 2: Surfing dla każdego -->
+            <div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-ocean/5 group">
+                <div class="w-14 h-14 rounded-2xl bg-turquoise/10 text-turquoise flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+                <h3 class="font-heading font-bold text-xl text-ocean mb-3">Surfing dla każdego</h3>
+                <p class="text-graphite/75 leading-relaxed">
+                    Bezpieczna, szeroka plaża Las Canteras z ciepłą wodą i piaszczystym dnem to wymarzone miejsce na pierwsze fale. Profesjonalni instruktorzy, deska i pianka czekają na Ciebie na miejscu.
+                </p>
+            </div>
+
+            <!-- Karta 3: Społeczność i Vibe -->
+            <div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-ocean/5 group">
+                <div class="w-14 h-14 rounded-2xl bg-ocean/10 text-ocean flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                </div>
+                <h3 class="font-heading font-bold text-xl text-ocean mb-3">Społeczność i Vibe</h3>
+                <p class="text-graphite/75 leading-relaxed">
+                    Kameralna polska ekipa, wspólne zachody słońca, pyszne kanaryjskie jedzenie i zero nudy. Z nami nie musisz mieć paczki znajomych na start – poznasz ją już pierwszego wieczoru.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. JAK TO DZIAŁA (Model "Warsztaty na miejscu") -->
+    <section id="jak-to-dziala" class="py-20 bg-ocean text-white relative overflow-hidden">
+        <!-- Subtle decorative circle -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-turquoise/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-coral/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-coral font-heading font-bold text-sm uppercase tracking-widest">Prosto i przejrzyście</span>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl mt-2 mb-4">
+                    Model „Warsztaty na miejscu”
+                </h2>
+                <p class="text-white/80 text-base sm:text-lg">
+                    Masz pełną elastyczność wyboru lotu i standardu noclegu. My zajmujemy się tym, co najlepsze – Twoim rozwojem na fali i na parkiecie.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Krok 1 -->
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-8 relative">
+                    <div class="font-heading font-black text-5xl text-coral/40 mb-4">01</div>
+                    <h3 class="font-heading font-bold text-xl mb-3">Kupujesz pakiet BachaSurf</h3>
+                    <p class="text-white/80 leading-relaxed">
+                        Zapisujesz się na nasz pakiet szkoleniowy, który obejmuje codzienne lekcje surfingu (ze sprzętem) oraz warsztaty bachaty poziom OPEN i wejścia na organizowane sociale.
+                    </p>
+                </div>
+
+                <!-- Krok 2 -->
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-8 relative">
+                    <div class="font-heading font-black text-5xl text-turquoise/50 mb-4">02</div>
+                    <h3 class="font-heading font-bold text-xl mb-3">Rezerwujesz lot i nocleg</h3>
+                    <p class="text-white/80 leading-relaxed">
+                        Po zapisie dostajesz od nas gotowy przewodnik z linkami do polecanych hoteli i apartamentów w okolicy Las Canteras, gdzie zatrzymuje się cała ekipa, oraz podpowiedzi lotów.
+                    </p>
+                </div>
+
+                <!-- Krok 3 -->
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-8 relative">
+                    <div class="font-heading font-black text-5xl text-coral/40 mb-4">03</div>
+                    <h3 class="font-heading font-bold text-xl mb-3">Łapiesz słońce, fale i rytm!</h3>
+                    <p class="text-white/80 leading-relaxed">
+                        Przylatujesz na Gran Canarię i od pierwszego dnia jesteś częścią naszej paczki. Cieszysz się tygodniem słońca, aktywnego wypoczynku, tańca i świetnej atmosfery.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. PRZYKŁADOWY PLAN DNIA -->
+    <section id="program" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+            <span class="text-turquoise font-heading font-bold text-sm uppercase tracking-widest">Balans i energia</span>
+            <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-ocean mt-2 mb-4">
+                Przykładowy plan dnia
+            </h2>
+            <p class="text-graphite/75 text-base sm:text-lg">
+                Harmonogram ułożyliśmy tak, żebyś miał czas zarówno na sport i taniec, jak i na regenerację pod palmami.
+            </p>
+        </div>
+
+        <div class="space-y-4">
+            <!-- Rano -->
+            <div class="flex flex-col sm:flex-row gap-4 sm:gap-8 bg-white rounded-2xl p-6 shadow-sm border border-ocean/5 items-start sm:items-center">
+                <div class="sm:w-36 shrink-0">
+                    <span class="inline-block px-3 py-1 rounded-full bg-turquoise/10 text-turquoise font-heading font-bold text-xs uppercase tracking-wider">Rano</span>
+                    <div class="font-heading font-bold text-ocean text-lg mt-1">09:30 – 12:00</div>
+                </div>
+                <div>
+                    <h3 class="font-heading font-bold text-lg text-ocean">Surfing na falach Las Canteras</h3>
+                    <p class="text-graphite/75 text-sm sm:text-base mt-1">Rozgrzewka na piasku, teoria bezpieczeństwa i 2 godziny łapania fal pod okiem lokalnych instruktorów.</p>
+                </div>
+            </div>
+
+            <!-- Popołudnie -->
+            <div class="flex flex-col sm:flex-row gap-4 sm:gap-8 bg-white rounded-2xl p-6 shadow-sm border border-ocean/5 items-start sm:items-center">
+                <div class="sm:w-36 shrink-0">
+                    <span class="inline-block px-3 py-1 rounded-full bg-sand text-graphite/70 font-heading font-bold text-xs uppercase tracking-wider">Popołudnie</span>
+                    <div class="font-heading font-bold text-ocean text-lg mt-1">12:30 – 17:00</div>
+                </div>
+                <div>
+                    <h3 class="font-heading font-bold text-lg text-ocean">Siesta, plażowanie i zwiedzanie</h3>
+                    <p class="text-graphite/75 text-sm sm:text-base mt-1">Czas na lokalny lunch, kawę przy promenadzie, drzemkę na plaży albo wspólną wycieczkę po starym mieście Vegueta.</p>
+                </div>
+            </div>
+
+            <!-- Późne popołudnie -->
+            <div class="flex flex-col sm:flex-row gap-4 sm:gap-8 bg-white rounded-2xl p-6 shadow-sm border border-ocean/5 items-start sm:items-center">
+                <div class="sm:w-36 shrink-0">
+                    <span class="inline-block px-3 py-1 rounded-full bg-coral/10 text-coral font-heading font-bold text-xs uppercase tracking-wider">Popołudnie+</span>
+                    <div class="font-heading font-bold text-ocean text-lg mt-1">17:30 – 19:30</div>
+                </div>
+                <div>
+                    <h3 class="font-heading font-bold text-lg text-ocean">Warsztaty Bachaty (poziom OPEN)</h3>
+                    <p class="text-graphite/75 text-sm sm:text-base mt-1">2 godziny solidnego treningu: technika, musicality, bodymovement i ciekawe kombinacje do wykorzystania na parkiecie.</p>
+                </div>
+            </div>
+
+            <!-- Wieczór -->
+            <div class="flex flex-col sm:flex-row gap-4 sm:gap-8 bg-white rounded-2xl p-6 shadow-sm border border-ocean/5 items-start sm:items-center">
+                <div class="sm:w-36 shrink-0">
+                    <span class="inline-block px-3 py-1 rounded-full bg-ocean/10 text-ocean font-heading font-bold text-xs uppercase tracking-wider">Wieczór</span>
+                    <div class="font-heading font-bold text-ocean text-lg mt-1">20:30 – ...</div>
+                </div>
+                <div>
+                    <h3 class="font-heading font-bold text-lg text-ocean">Wspólna kolacja i social na plaży lub w klubie</h3>
+                    <p class="text-graphite/75 text-sm sm:text-base mt-1">Integracja przy kanaryjskich tapasach i tańce pod gołym niebem lub na lokalnych imprezach bachatowych w Las Palmas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FORMULARZ ZAPISU NA LISTĘ OCZEKUJĄCYCH (WAITLIST) -->
+    <section id="zapisy" class="py-20 bg-white border-y border-ocean/5">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-sand rounded-3xl p-8 sm:p-12 shadow-lg border border-ocean/10">
+                <div class="text-center mb-8">
+                    <span class="text-coral font-heading font-bold text-sm uppercase tracking-widest">Liczba miejsc ograniczona</span>
+                    <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-ocean mt-2 mb-3">
+                        Dołącz do listy oczekujących
+                    </h2>
+                    <p class="text-graphite/75">
+                        Zapis jest całkowicie bezpłatny i niezobowiązujący. Jako pierwszy otrzymasz informację o dokładnym terminie, cenach Early Bird i otwarciu zapisów.
+                    </p>
+                </div>
+
+                <!-- Formularz -->
+                <form id="waitlist-form" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="name" class="block text-sm font-semibold text-ocean mb-1.5">Twoje imię</label>
+                            <input type="text" id="name" name="name" required placeholder="Np. Ania"
+                                class="w-full px-4 py-3.5 rounded-xl bg-white border border-ocean/15 text-graphite focus:outline-none focus:ring-2 focus:ring-coral focus:border-coral transition-all">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-semibold text-ocean mb-1.5">Adres e-mail</label>
+                            <input type="email" id="email" name="email" required placeholder="ania@example.com"
+                                class="w-full px-4 py-3.5 rounded-xl bg-white border border-ocean/15 text-graphite focus:outline-none focus:ring-2 focus:ring-coral focus:border-coral transition-all">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="surf-level" class="block text-sm font-semibold text-ocean mb-1.5">Poziom surfingu</label>
+                            <select id="surf-level" name="surf-level" required
+                                class="w-full px-4 py-3.5 rounded-xl bg-white border border-ocean/15 text-graphite focus:outline-none focus:ring-2 focus:ring-coral focus:border-coral transition-all">
+                                <option value="first-time">Pierwszy raz na desce</option>
+                                <option value="beginner">Początkujący (parę lekcji za mną)</option>
+                                <option value="catching-waves">Już samodzielnie łapię fale</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="preferred-date" class="block text-sm font-semibold text-ocean mb-1.5">Preferowany termin</label>
+                            <select id="preferred-date" name="preferred-date" required
+                                class="w-full px-4 py-3.5 rounded-xl bg-white border border-ocean/15 text-graphite focus:outline-none focus:ring-2 focus:ring-coral focus:border-coral transition-all">
+                                <option value="october">Październik</option>
+                                <option value="november">Listopad</option>
+                                <option value="spring">Marzec – Maj</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 px-8 rounded-xl bg-coral hover:bg-coral-hover text-white font-heading font-bold text-base shadow-lg shadow-coral/30 transition-all transform hover:-translate-y-0.5 mt-2">
+                        Zapisz się na listę oczekujących
+                    </button>
+                </form>
+
+                <!-- Komunikat potwierdzenia (ukryty domyślnie) -->
+                <div id="waitlist-success" class="hidden text-center py-8">
+                    <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-heading font-bold text-2xl text-ocean mb-2">Jesteś na liście! 🤙</h3>
+                    <p class="text-graphite/80 max-w-md mx-auto">
+                        Dzięki, <span id="success-name" class="font-bold text-ocean"></span>! Zapisaliśmy Twoje zgłoszenie. Odezwimy się na podany adres e-mail, gdy tylko ogłosimy terminy i ofertę Early Bird.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FAQ (AKORDEON JS) -->
+    <section id="faq" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+        <div class="text-center mb-14">
+            <span class="text-ocean/60 font-heading font-bold text-sm uppercase tracking-widest">Masz pytania?</span>
+            <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-ocean mt-2">
+                Najczęściej zadawane pytania
+            </h2>
+        </div>
+
+        <div class="space-y-4">
+            <!-- Pytanie 1 -->
+            <div class="faq-item bg-white rounded-2xl border border-ocean/10 overflow-hidden shadow-sm">
+                <button class="faq-btn w-full flex items-center justify-between p-6 text-left font-heading font-bold text-ocean text-base sm:text-lg focus:outline-none">
+                    <span>Czy muszę mieć partnera lub partnerkę, żeby jechać?</span>
+                    <svg class="faq-icon w-5 h-5 text-coral shrink-0 ml-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </button>
+                <div class="faq-content px-6">
+                    <p class="pb-6 text-graphite/75 leading-relaxed">
+                        Absolutnie nie! Na warsztatach regularnie zmieniamy się w parach, a przy zapisach pilnujemy balansu między liderami i followerami. Możesz śmiało lecieć solo – poznasz świetną ekipę już pierwszego dnia.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Pytanie 2 -->
+            <div class="faq-item bg-white rounded-2xl border border-ocean/10 overflow-hidden shadow-sm">
+                <button class="faq-btn w-full flex items-center justify-between p-6 text-left font-heading font-bold text-ocean text-base sm:text-lg focus:outline-none">
+                    <span>Czy muszę umieć surfować albo świetnie pływać?</span>
+                    <svg class="faq-icon w-5 h-5 text-coral shrink-0 ml-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </button>
+                <div class="faq-content px-6">
+                    <p class="pb-6 text-graphite/75 leading-relaxed">
+                        Nie musisz mieć żadnego doświadczenia w surfingu – większość osób zaczyna od zera. Wystarczy podstawowa umiejętność utrzymania się na wodzie i brak paniki przy kontakcie z falą. Zajęcia odbywają się w bezpiecznej, płytkiej strefie plaży Las Canteras pod okiem certyfikowanych instruktorów.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Pytanie 3 -->
+            <div class="faq-item bg-white rounded-2xl border border-ocean/10 overflow-hidden shadow-sm">
+                <button class="faq-btn w-full flex items-center justify-between p-6 text-left font-heading font-bold text-ocean text-base sm:text-lg focus:outline-none">
+                    <span>Czy cena pakietu obejmuje loty i hotel?</span>
+                    <svg class="faq-icon w-5 h-5 text-coral shrink-0 ml-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </button>
+                <div class="faq-content px-6">
+                    <p class="pb-6 text-graphite/75 leading-relaxed">
+                        Działamy w elastycznym modelu <strong>„warsztaty na miejscu”</strong>. Cena pakietu BachaSurf obejmuje cały kurs surfingu (wraz z deską i pianką), codzienne warsztaty bachaty oraz organizację integracji i socialów. Lot oraz nocleg rezerwujesz samodzielnie na podstawie naszych dokładnych rekomendacji (dzięki czemu możesz np. wybrać tańszy lot, użyć punktów albo zostać na wyspie dłużej).
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. STOPKA -->
+    <footer class="bg-ocean text-white pt-14 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8 pb-10 border-b border-white/10">
+                <!-- Brand -->
+                <div class="text-center md:text-left">
+                    <span class="font-heading font-extrabold text-2xl tracking-tight">
+                        Bacha<span class="text-coral">Surf</span>
+                    </span>
+                    <p class="text-white/70 text-sm mt-2">
+                        Bachata poziom OPEN &amp; Surfing • Las Palmas, Gran Canaria
+                    </p>
+                </div>
+
+                <!-- Social & Contact -->
+                <div class="flex flex-wrap items-center justify-center gap-6 text-sm font-medium">
+                    <a href="mailto:hej@bachasurf.pl" class="text-white/80 hover:text-coral transition-colors">
+                        hej@bachasurf.pl
+                    </a>
+                    <a href="#" class="inline-flex items-center gap-1.5 text-white/80 hover:text-coral transition-colors">
+                        Instagram
+                    </a>
+                    <a href="#" class="inline-flex items-center gap-1.5 text-white/80 hover:text-coral transition-colors">
+                        TikTok
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-8 text-center text-white/50 text-xs sm:text-sm">
+                &copy; 2026 BachaSurf. Wszelkie prawa zastrzeżone.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT: Menu mobilne, Akordeon FAQ, Formularz Waitlist -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = mobileMenu.querySelectorAll('a');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // 2. FAQ Accordion
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const btn = item.querySelector('.faq-btn');
+                btn.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+                    // Zamknij wszystkie inne
+                    faqItems.forEach(other => other.classList.remove('active'));
+                    // Przełącz kliknięty
+                    if (!isActive) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+
+            // 3. Waitlist Form Simulation
+            const waitlistForm = document.getElementById('waitlist-form');
+            const waitlistSuccess = document.getElementById('waitlist-success');
+            const successName = document.getElementById('success-name');
+
+            waitlistForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const nameInput = document.getElementById('name').value.trim();
+                successName.textContent = nameInput || 'przyjacielu';
+                
+                waitlistForm.classList.add('hidden');
+                waitlistSuccess.classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
